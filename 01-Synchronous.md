@@ -1,60 +1,20 @@
-# 1. REST
+## Definition
 
-## 1.1 What is it?
-## 1.2 What does synchronous communication with REST mean?
-## 1.3 Advantages of using REST in microservices
-## 1.4 Challenges and Limitations
-## 1.5 Best Practices when using REST in Microservices
+Synchronous communication is a pattern where the client sends a request and then blocks (waits) until it receives a response before it can continue processing. The caller and the receiver are "in sync" — they're both actively engaged in the exchange at the same time.
 
-# 2. GraphQL
+## Key characteristics:
 
-# 3. gRPC
+- Blocking: The client can't move forward until the response arrives (or times out)
+- Direct coupling: The caller needs the receiver to be available and responsive right now — if the service is down, the request fails
+- Immediate feedback: You know right away whether the operation succeeded or failed
+- Request-response model: Every call has a clear question-and-answer structure
 
+**Simple analogy:** it's like a phone call. You dial, you wait on the line, and you get your answer before hanging up. Compare that to asynchronous communication, which is more like sending an email or a text — you send it and move on with your day, then process the reply whenever it arrives (this is often implemented with message queues, event streams, or pub/sub systems like Kafka or RabbitMQ).
 
----
+## Examples
 
-||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+examples of synchronous communication:
 
----
-
-# 1. REST
-
-## 1.1 What is it?
-
-REST is the most common form of synchronous communication between microservices, as it allows direct calls via HTTP, but requires attention to latency, availability, and coupling between services. In modern architectures, REST is used when an immediate response is needed, while messaging (RabbitMQ, Kafka) covers asynchronous scenarios.
-
-## 1.2 What does synchronous communication with REST mean?
-
-- **Synchronous:** the client sends a request and waits for the response before continuing.
-
-- **REST (Representational State Transfer):** uses HTTP/HTTPS with resources identified by URLs and standard operations (GET, POST, PUT, DELETE).
-
-- **Practical example:** an Orders microservice calls the Payments microservice via REST to confirm the transaction before finalizing the purchase.
-
-## 1.3 Advantages of using REST in microservices
-
-- **Simplicity:** easy to implement and widely supported by frameworks and languages.
-
-- **Standardization:** uses known protocols (HTTP) and common formats (JSON, XML).
-
-- **Fast Integration:** ideal for services that need an immediate response, such as authentication or price calculation.
-
-## 1.4 Challenges and Limitations
-
-- **Latency:** each synchronous call adds waiting time; cascading, it can generate slowness.
-
-- **Availability:** if a service is down, the client is blocked.
-
-- **Coupling:** strong dependency between services can reduce resilience.
-
-- **Scalability:** multiple simultaneous calls can overload critical services.
-
-## 1.5 Best Practices when using REST in Microservices
-
-- **Circuit Breaker:** prevent failures in one service from bringing down the entire application.
-
-- **Timeouts and Retries:** configure wait limits and automatic retries.
-
-- **API Gateway:** centralize calls and apply security, caching, and load balancing.
-
-- **Clear documentation:** Use OpenAPI/Swagger to standardize contracts.
+**REST** APIs (HTTP request → wait for response)\
+**GraphQL** queries\
+**gRPC** unary calls
