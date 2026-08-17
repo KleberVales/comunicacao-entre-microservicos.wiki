@@ -13,9 +13,9 @@ Asynchronous communication is a pattern where the client sends a request (or mes
 
 ## Common implementations:
 
-**Message queues (RabbitMQ, Amazon SQS)** — messages sit in a queue until a consumer picks them up
-**Event streaming platforms (Apache Kafka)** — producers publish events, consumers subscribe and process independently
-**Pub/Sub systems (Google Pub/Sub, Redis Pub/Sub)** — publishers broadcast, subscribers react
-**Webhooks** — a service calls you back later when something happens
+**Message queues (RabbitMQ, Amazon SQS)** — messages sit in a queue until a consumer picks them up\
+**Event streaming platforms (Apache Kafka)** — producers publish events, consumers subscribe and process independently\
+**Pub/Sub systems (Google Pub/Sub, Redis Pub/Sub)** — publishers broadcast, subscribers react\
+**Webhooks** — a service calls you back later when something happens\
 **Async/await in code** — even at the programming level, letting a function run without blocking the main thread
 
